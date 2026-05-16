@@ -1,0 +1,653 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --a1:#1e293b;--a2:#334155;--a3:#475569;
+  --ac:#6366f1;--ac2:#818cf8;--ac3:#e0e7ff;
+  --bg:#f8fafc;--bg2:#f1f5f9;--bg3:#e2e8f0;
+  --sur:#ffffff;--sur2:#f8fafc;
+  --tx:#0f172a;--tx2:#475569;--tx3:#94a3b8;
+  --bd:#e2e8f0;--bd2:#cbd5e1;
+  --ok:#10b981;--ok2:#d1fae5;--ok3:#065f46;
+  --warn:#f59e0b;--warn2:#fef3c7;--warn3:#92400e;
+  --err:#ef4444;--err2:#fee2e2;--err3:#991b1b;
+  --info:#6366f1;--info2:#e0e7ff;--info3:#3730a3;
+  --sb:220px;--trans:all 0.2s ease;
+}
+.dark{
+  --bg:#0f172a;--bg2:#1e293b;--bg3:#334155;
+  --sur:#1e293b;--sur2:#0f172a;
+  --tx:#f1f5f9;--tx2:#94a3b8;--tx3:#64748b;
+  --bd:#334155;--bd2:#475569;
+  --ok2:#064e3b;--ok3:#6ee7b7;
+  --warn2:#451a03;--warn3:#fcd34d;
+  --err2:#450a0a;--err3:#fca5a5;
+  --info2:#1e1b4b;--info3:#a5b4fc;
+}
+body{font-family:var(--font-sans,system-ui,sans-serif);background:var(--bg);color:var(--tx);min-height:100vh;transition:var(--trans)}
+.app{display:flex;height:100vh;overflow:hidden}
+.sidebar{width:var(--sb);background:var(--a1);display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto;transition:var(--trans)}
+.s-logo{padding:20px 18px 14px;border-bottom:1px solid rgba(255,255,255,0.08)}
+.s-logo-name{font-size:18px;font-weight:500;color:#fff;letter-spacing:-0.3px}
+.s-logo-dot{color:var(--ac2)}
+.s-logo-sub{font-size:11px;color:rgba(255,255,255,0.45);margin-top:3px;letter-spacing:0.4px}
+.s-role{margin:12px 14px;background:rgba(255,255,255,0.07);border-radius:10px;padding:10px 12px;display:flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,0.06)}
+.s-av{width:32px;height:32px;border-radius:8px;background:var(--ac);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:#fff;flex-shrink:0}
+.s-rname{font-size:12px;color:#fff;font-weight:500}
+.s-rlabel{font-size:10px;color:rgba(255,255,255,0.45);margin-top:1px}
+.nav-sec{padding:6px 0}
+.nav-lbl{font-size:10px;color:rgba(255,255,255,0.3);padding:10px 18px 4px;letter-spacing:1px;text-transform:uppercase}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 18px;cursor:pointer;color:rgba(255,255,255,0.6);font-size:13px;transition:var(--trans);border-left:3px solid transparent;margin:1px 0}
+.nav-item:hover{background:rgba(255,255,255,0.06);color:#fff}
+.nav-item.active{background:rgba(99,102,241,0.18);color:#fff;border-left-color:var(--ac2)}
+.nav-item i{font-size:16px;width:18px;flex-shrink:0}
+.nav-foot{margin-top:auto;padding:14px;border-top:1px solid rgba(255,255,255,0.07)}
+.nav-foot .nav-item{padding:8px 10px;border-radius:8px;border-left:none}
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;background:var(--bg)}
+.topbar{height:54px;background:var(--sur);border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;padding:0 22px;flex-shrink:0}
+.tb-left{display:flex;align-items:center;gap:12px}
+.tb-title{font-size:15px;font-weight:500;color:var(--tx)}
+.tb-bread{font-size:12px;color:var(--tx3)}
+.tb-right{display:flex;align-items:center;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:8px;border:1px solid var(--bd2);background:transparent;color:var(--tx);font-size:13px;cursor:pointer;transition:var(--trans);font-family:inherit}
+.btn:hover{background:var(--bg2)}
+.btn.primary{background:var(--ac);color:#fff;border-color:var(--ac)}
+.btn.primary:hover{background:#4f46e5}
+.btn.sm{padding:5px 10px;font-size:12px;border-radius:6px}
+.btn.ghost{border-color:transparent;padding:7px 8px}
+.btn.ghost:hover{background:var(--bg2)}
+.btn.danger{color:var(--err);border-color:var(--err2)}
+.btn.warn-btn{color:var(--warn3);border-color:var(--warn2)}
+.theme-btn{width:34px;height:34px;border-radius:8px;border:1px solid var(--bd2);background:var(--sur);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--trans);color:var(--tx2)}
+.theme-btn:hover{background:var(--bg2)}
+.content{flex:1;overflow-y:auto;padding:22px}
+
+.card{background:var(--sur);border:1px solid var(--bd);border-radius:12px;padding:18px 20px;margin-bottom:16px}
+.card-hd{font-size:14px;font-weight:500;color:var(--tx);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.card-hd i{color:var(--ac);font-size:18px}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.stat{background:var(--bg2);border-radius:10px;padding:16px;border:1px solid var(--bd)}
+.stat-lbl{font-size:12px;color:var(--tx3);margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.stat-lbl i{font-size:14px}
+.stat-val{font-size:26px;font-weight:500;color:var(--tx);line-height:1}
+.stat-sub{font-size:11px;margin-top:5px;display:flex;align-items:center;gap:4px}
+.stat-sub.up{color:var(--ok)}
+.stat-sub.down{color:var(--err)}
+.stat-sub.neutral{color:var(--tx3)}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:9px 12px;font-size:11px;font-weight:500;color:var(--tx3);border-bottom:1px solid var(--bd);background:var(--bg2);letter-spacing:0.5px;text-transform:uppercase}
+td{padding:11px 12px;border-bottom:1px solid var(--bd);vertical-align:middle;color:var(--tx)}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--bg2)}
+
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:500}
+.b-ok{background:var(--ok2);color:var(--ok3)}
+.b-err{background:var(--err2);color:var(--err3)}
+.b-warn{background:var(--warn2);color:var(--warn3)}
+.b-info{background:var(--info2);color:var(--info3)}
+.b-gray{background:var(--bg3);color:var(--tx2)}
+
+.fc{font-family:var(--font-mono,monospace);font-size:11px}
+.pill{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;background:var(--info2);color:var(--info3);border:1px solid rgba(99,102,241,0.2)}
+
+.form-g{margin-bottom:14px}
+.form-l{font-size:12px;font-weight:500;color:var(--tx2);margin-bottom:5px;display:block}
+.form-c{width:100%;padding:8px 11px;border:1px solid var(--bd2);border-radius:8px;background:var(--sur);color:var(--tx);font-size:13px;font-family:inherit;transition:var(--trans)}
+.form-c:focus{outline:none;border-color:var(--ac)}
+.form-g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+.steps{display:flex;gap:0;margin-bottom:22px}
+.step{flex:1;display:flex;flex-direction:column;align-items:center;position:relative}
+.step:not(:last-child)::after{content:'';position:absolute;top:13px;left:50%;width:100%;height:2px;background:var(--bd2);z-index:0}
+.step.done::after,.step.act::after{background:var(--ac)}
+.step-d{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;z-index:1;background:var(--bg3);border:2px solid var(--bd2);color:var(--tx3)}
+.step.done .step-d{background:var(--ac);border-color:var(--ac);color:#fff}
+.step.act .step-d{background:var(--sur);border-color:var(--ac);color:var(--ac)}
+.step-lbl{font-size:10px;color:var(--tx3);margin-top:5px;text-align:center}
+.step.act .step-lbl{color:var(--ac);font-weight:500}
+
+.doc-item{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border:1px solid var(--bd);border-radius:8px;background:var(--sur);margin-bottom:8px;transition:var(--trans)}
+.doc-item.ok{border-color:var(--ok);background:var(--ok2)}
+.doc-item.pending{border-color:var(--bd2)}
+
+.notif{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:10px;border-left:3px solid;margin-bottom:8px}
+.notif.info{border-color:var(--ac);background:var(--info2)}
+.notif.ok{border-color:var(--ok);background:var(--ok2)}
+.notif.warn{border-color:var(--warn);background:var(--warn2)}
+
+.bar-ch{display:flex;align-items:flex-end;gap:8px;height:110px;margin:10px 0}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.bar{width:100%;border-radius:4px 4px 0 0;background:var(--bg3)}
+.bar.ac{background:var(--ac)}
+.bar-lbl{font-size:10px;color:var(--tx3)}
+
+.status-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--bd);font-size:12px;color:var(--tx)}
+.status-row:last-child{border-bottom:none}
+
+.prog-bar{background:var(--bg3);border-radius:4px;height:6px;overflow:hidden;margin-top:6px}
+.prog-fill{height:100%;border-radius:4px;background:var(--ac)}
+
+.tracker{display:flex;justify-content:space-between;position:relative;padding-bottom:20px}
+.tracker::before{content:'';position:absolute;top:11px;left:0;right:0;height:3px;background:var(--bd2)}
+.tracker-fill{position:absolute;top:11px;left:0;height:3px;background:var(--ac)}
+.tn{display:flex;flex-direction:column;align-items:center;z-index:1;gap:5px}
+.td{width:22px;height:22px;border-radius:50%;background:var(--bg3);border:2px solid var(--bd2);display:flex;align-items:center;justify-content:center;font-size:10px}
+.td.done{background:var(--ac);border-color:var(--ac);color:#fff}
+.td.act{background:var(--sur);border-color:var(--ac);color:var(--ac)}
+.tl{font-size:10px;color:var(--tx3);text-align:center;max-width:58px}
+
+.log-item{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--bd)}
+.log-item:last-child{border-bottom:none}
+.log-dot{width:7px;height:7px;border-radius:50%;background:var(--ac);flex-shrink:0;margin-top:6px}
+.log-time{font-size:11px;color:var(--tx3);min-width:80px}
+.log-msg{font-size:12px;color:var(--tx)}
+.log-u{font-size:11px;color:var(--tx3)}
+
+.login-wrap{display:flex;align-items:center;justify-content:center;min-height:100vh;background:var(--bg)}
+.login-card{background:var(--sur);border:1px solid var(--bd);border-radius:16px;padding:36px 32px;width:400px;max-width:96vw}
+.login-logo{font-size:28px;font-weight:500;color:var(--ac);letter-spacing:-0.5px;text-align:center;margin-bottom:4px}
+.login-dot{color:var(--ac2)}
+.login-sub{font-size:13px;color:var(--tx2);text-align:center;margin-bottom:4px}
+.login-mun{font-size:11px;color:var(--tx3);text-align:center;margin-bottom:28px}
+.login-th{position:absolute;top:16px;right:16px}
+
+.bot-step{display:flex;align-items:center;gap:12px;padding:10px 13px;border-radius:8px;background:var(--bg2);margin-bottom:6px}
+.bot-ic{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px}
+.bot-ic.ok{background:var(--ok2);color:var(--ok3)}
+.bot-ic.warn{background:var(--warn2);color:var(--warn3)}
+.bot-ic.run{background:var(--info2);color:var(--info3)}
+.modal-bg{display:none;inset:0;background:rgba(0,0,0,0.4);z-index:100;align-items:center;justify-content:center;min-height:400px}
+.modal-bg.open{display:flex}
+.modal{background:var(--sur);border-radius:14px;border:1px solid var(--bd);padding:24px;width:520px;max-width:96vw;max-height:88vh;overflow-y:auto}
+.modal-hd{font-size:15px;font-weight:500;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;color:var(--tx)}
+.cur-cit{background:var(--bg2);border-radius:10px;padding:14px;margin-bottom:14px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cur-lbl{font-size:11px;color:var(--tx3);margin-bottom:2px}
+.cur-val{font-size:13px;font-weight:500;color:var(--tx)}
+
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--bd);margin-bottom:16px}
+.tab{padding:9px 16px;font-size:13px;cursor:pointer;border-bottom:2px solid transparent;color:var(--tx2);transition:var(--trans)}
+.tab.active{color:var(--ac);border-bottom-color:var(--ac);font-weight:500}
+</style>
+
+<div id="login-screen" class="login-wrap" style="position:relative">
+  <div class="theme-btn login-th" id="theme-btn-login" onclick="toggleTheme()" title="Cambiar tema" aria-label="Cambiar tema claro/oscuro">
+    <i class="ti ti-sun" id="theme-icon-login" aria-hidden="true" style="font-size:16px"></i>
+  </div>
+  <div class="login-card">
+    <div class="login-logo">Nexus<span class="login-dot">·</span>Gov</div>
+    <div class="login-sub">Plataforma de Gestión y Validación de Expedientes</div>
+    <div class="login-mun">Municipio de Tehuacán, Puebla · Versión 2.0</div>
+    <div class="form-g">
+      <label class="form-l">Acceso como</label>
+      <select class="form-c" id="role-select">
+        <option value="admin">Super Administrador – TI Municipal</option>
+        <option value="validador">Validador / Analista de Expedientes</option>
+        <option value="operador">Operador de Ventanilla</option>
+        <option value="ciudadano">Ciudadano Solicitante</option>
+        <option value="programa">Administrador de Programa Social</option>
+      </select>
+    </div>
+    <div class="form-g">
+      <label class="form-l">CURP / Usuario</label>
+      <input class="form-c" value="GARC880312HPLLRS08" readonly>
+    </div>
+    <div class="form-g">
+      <label class="form-l">Contraseña</label>
+      <input class="form-c" type="password" value="••••••••" readonly>
+    </div>
+    <button class="btn primary" style="width:100%;justify-content:center;padding:10px 0;font-size:14px" onclick="doLogin()">
+      <i class="ti ti-login" aria-hidden="true"></i> Acceder al sistema
+    </button>
+    <p style="font-size:11px;color:var(--tx3);text-align:center;margin-top:14px">TLS 1.3 · MFA · LGPDPPSO · Municipio de Tehuacán</p>
+  </div>
+</div>
+
+<div id="app-shell" class="app" style="display:none">
+  <nav class="sidebar" id="sidebar">
+    <div class="s-logo">
+      <div class="s-logo-name">Nexus<span class="s-logo-dot">·</span>Gov</div>
+      <div class="s-logo-sub">TEHUACÁN · PUEBLA</div>
+    </div>
+    <div class="s-role">
+      <div class="s-av" id="s-av">SA</div>
+      <div>
+        <div class="s-rname" id="s-rname">Admin TI</div>
+        <div class="s-rlabel" id="s-rlabel">Super Administrador</div>
+      </div>
+    </div>
+    <div class="nav-sec" id="nav-items"></div>
+    <div class="nav-foot">
+      <div class="nav-item" onclick="doLogout()" style="border-radius:8px"><i class="ti ti-logout"></i> Cerrar sesión</div>
+    </div>
+  </nav>
+  <div class="main">
+    <div class="topbar">
+      <div class="tb-left">
+        <div class="tb-title" id="page-title">Dashboard</div>
+        <div class="tb-bread" id="page-bread" style="color:var(--tx3)">Nexus·Gov</div>
+      </div>
+      <div class="tb-right">
+        <button class="btn ghost" onclick="showNotifs()" style="position:relative" aria-label="Notificaciones">
+          <i class="ti ti-bell" style="font-size:18px" aria-hidden="true"></i>
+          <span style="position:absolute;top:4px;right:4px;width:8px;height:8px;background:var(--ac);border-radius:50%"></span>
+        </button>
+        <div class="theme-btn" id="theme-btn-app" onclick="toggleTheme()" title="Cambiar tema" aria-label="Cambiar tema">
+          <i class="ti ti-sun" id="theme-icon-app" aria-hidden="true" style="font-size:16px"></i>
+        </div>
+        <button class="btn sm" style="border-color:var(--bd2)"><i class="ti ti-help" aria-hidden="true"></i> Ayuda</button>
+      </div>
+    </div>
+    <div class="content" id="content"></div>
+  </div>
+</div>
+
+<div class="modal-bg" id="exp-modal">
+  <div class="modal">
+    <div class="modal-hd">
+      <span style="display:flex;align-items:center;gap:8px"><i class="ti ti-file-description" style="color:var(--ac)" aria-hidden="true"></i> Expediente NXG-2025-00847</span>
+      <button class="btn ghost sm" onclick="closeModal('exp-modal')" aria-label="Cerrar"><i class="ti ti-x" aria-hidden="true"></i></button>
+    </div>
+    <div class="cur-cit">
+      <div><div class="cur-lbl">Solicitante</div><div class="cur-val">Rosa M. López Torres</div></div>
+      <div><div class="cur-lbl">CURP</div><div class="cur-val fc">LOTR850224MPLPRX09</div></div>
+      <div><div class="cur-lbl">Programa</div><div class="cur-val">Apoyo Adultos Mayores 2025</div></div>
+      <div><div class="cur-lbl">Estado</div><div><span class="badge b-warn"><i class="ti ti-alert-circle"></i> Observado</span></div></div>
+      <div><div class="cur-lbl">Fecha de envío</div><div class="cur-val">14 mayo 2025 · 10:32</div></div>
+      <div><div class="cur-lbl">Folio</div><div class="cur-val fc">NXG-2025-00847</div></div>
+    </div>
+    <div style="font-size:12px;font-weight:500;margin-bottom:8px;color:var(--tx3)">Resultado del motor de validación</div>
+    <div class="bot-step"><div class="bot-ic ok"><i class="ti ti-check" aria-hidden="true"></i></div><div><div style="font-size:13px;font-weight:500;color:var(--tx)">CURP verificado con RENAPO</div><div style="font-size:11px;color:var(--tx3)">Coincidencia exacta · Ciudadana activa</div></div></div>
+    <div class="bot-step"><div class="bot-ic ok"><i class="ti ti-check" aria-hidden="true"></i></div><div><div style="font-size:13px;font-weight:500;color:var(--tx)">INE válida y vigente hasta 2027</div><div style="font-size:11px;color:var(--tx3)">Legible · Sin alteraciones detectadas</div></div></div>
+    <div class="bot-step"><div class="bot-ic warn"><i class="ti ti-alert-triangle" aria-hidden="true"></i></div><div><div style="font-size:13px;font-weight:500;color:var(--tx)">Comprobante de domicilio</div><div style="font-size:11px;color:var(--tx3)">Fecha: 15 ene 2025 · Supera límite de 3 meses</div></div></div>
+    <div class="bot-step"><div class="bot-ic ok"><i class="ti ti-check" aria-hidden="true"></i></div><div><div style="font-size:13px;font-weight:500;color:var(--tx)">Sin duplicidad en padrón municipal</div><div style="font-size:11px;color:var(--tx3)">No hay registro previo como beneficiaria</div></div></div>
+    <div class="bot-step"><div class="bot-ic ok"><i class="ti ti-check" aria-hidden="true"></i></div><div><div style="font-size:13px;font-weight:500;color:var(--tx)">Edad: 68 años · Cumple requisito (≥60)</div><div style="font-size:11px;color:var(--tx3)">Verificado mediante CURP</div></div></div>
+    <div style="margin-top:14px">
+      <label class="form-l">Comentario del validador</label>
+      <textarea class="form-c" rows="2" placeholder="Instrucción para el ciudadano o nota interna..."></textarea>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:12px;justify-content:flex-end">
+      <button class="btn sm danger" onclick="closeModal('exp-modal')"><i class="ti ti-x" aria-hidden="true"></i> Rechazar</button>
+      <button class="btn sm warn-btn" onclick="closeModal('exp-modal')"><i class="ti ti-send" aria-hidden="true"></i> Solicitar corrección</button>
+      <button class="btn sm primary" onclick="closeModal('exp-modal')"><i class="ti ti-check" aria-hidden="true"></i> Aprobar</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="notif-modal">
+  <div class="modal" style="max-width:400px">
+    <div class="modal-hd"><span><i class="ti ti-bell" style="color:var(--ac)" aria-hidden="true"></i> Notificaciones</span><button class="btn ghost sm" onclick="closeModal('notif-modal')" aria-label="Cerrar"><i class="ti ti-x"></i></button></div>
+    <div class="notif ok"><i class="ti ti-check-circle" style="color:var(--ok);font-size:16px;flex-shrink:0" aria-hidden="true"></i><div><div style="font-size:13px;font-weight:500;color:var(--tx)">Expediente NXG-2025-00841 aprobado</div><div style="font-size:11px;color:var(--tx3)">Hace 2 horas · Motor de validación</div></div></div>
+    <div class="notif warn"><i class="ti ti-alert-circle" style="color:var(--warn);font-size:16px;flex-shrink:0" aria-hidden="true"></i><div><div style="font-size:13px;font-weight:500;color:var(--tx)">3 expedientes en cola de revisión manual</div><div style="font-size:11px;color:var(--tx3)">Hace 4 horas · Módulo de validación</div></div></div>
+    <div class="notif info"><i class="ti ti-info-circle" style="color:var(--ac);font-size:16px;flex-shrink:0" aria-hidden="true"></i><div><div style="font-size:13px;font-weight:500;color:var(--tx)">Integración SAT reconectada exitosamente</div><div style="font-size:11px;color:var(--tx3)">Hace 6 horas · Sistema</div></div></div>
+  </div>
+</div>
+
+<script>
+const ROLES={
+  admin:{lbl:'Super Administrador',av:'SA',name:'Admin TI Municipal',nav:[
+    {ic:'ti-dashboard',lbl:'Dashboard',pg:'dashboard'},
+    {ic:'ti-files',lbl:'Todos los expedientes',pg:'expedientes'},
+    {ic:'ti-robot',lbl:'Motor de validación',pg:'bot'},
+    {ic:'ti-users',lbl:'Usuarios y roles',pg:'usuarios'},
+    {ic:'ti-shield-check',lbl:'Log de auditoría',pg:'auditoria'},
+    {ic:'ti-chart-bar',lbl:'Reportes y KPIs',pg:'reportes'},
+    {ic:'ti-settings',lbl:'Configuración',pg:'config'},
+  ]},
+  validador:{lbl:'Validador',av:'VA',name:'Lic. Ortega M.',nav:[
+    {ic:'ti-dashboard',lbl:'Mi dashboard',pg:'dashboard'},
+    {ic:'ti-clipboard-check',lbl:'Por revisar',pg:'expedientes'},
+    {ic:'ti-history',lbl:'Mi historial',pg:'auditoria'},
+  ]},
+  operador:{lbl:'Operador de Ventanilla',av:'OP',name:'Ventanilla 3',nav:[
+    {ic:'ti-user-plus',lbl:'Nuevo expediente',pg:'nuevo_exp'},
+    {ic:'ti-files',lbl:'Expedientes del día',pg:'expedientes'},
+    {ic:'ti-calendar',lbl:'Citas',pg:'config'},
+  ]},
+  ciudadano:{lbl:'Ciudadano',av:'CZ',name:'García Flores, Juan',nav:[
+    {ic:'ti-home',lbl:'Mis solicitudes',pg:'cit_home'},
+    {ic:'ti-circle-plus',lbl:'Nueva solicitud',pg:'nueva_sol'},
+    {ic:'ti-map-pin',lbl:'Seguimiento',pg:'folio'},
+    {ic:'ti-bell',lbl:'Notificaciones',pg:'mis_notifs'},
+  ]},
+  programa:{lbl:'Admin. Programa',av:'AP',name:'Coord. Desarrollo Social',nav:[
+    {ic:'ti-dashboard',lbl:'Dashboard',pg:'dashboard'},
+    {ic:'ti-files',lbl:'Expedientes',pg:'expedientes'},
+    {ic:'ti-adjustments',lbl:'Reglas de validación',pg:'reglas'},
+    {ic:'ti-chart-pie',lbl:'Reportes',pg:'reportes'},
+  ]}
+};
+
+let dark=false;
+let curRole='admin';
+
+function toggleTheme(){
+  dark=!dark;
+  document.body.classList.toggle('dark',dark);
+  const ic=dark?'ti-moon':'ti-sun';
+  document.getElementById('theme-icon-login').className=`ti ${ic}`;
+  document.getElementById('theme-icon-app').className=`ti ${ic}`;
+}
+
+function doLogin(){
+  const r=document.getElementById('role-select').value;
+  curRole=r;
+  document.getElementById('login-screen').style.display='none';
+  document.getElementById('app-shell').style.display='flex';
+  const ro=ROLES[r];
+  document.getElementById('s-av').textContent=ro.av;
+  document.getElementById('s-rname').textContent=ro.name;
+  document.getElementById('s-rlabel').textContent=ro.lbl;
+  buildNav(ro.nav);
+  loadPage(ro.nav[0].pg);
+}
+
+function doLogout(){
+  document.getElementById('app-shell').style.display='none';
+  document.getElementById('login-screen').style.display='flex';
+}
+
+function buildNav(nav){
+  const c=document.getElementById('nav-items');
+  c.innerHTML='<div class="nav-lbl">Módulos</div>';
+  nav.forEach(n=>{
+    const d=document.createElement('div');
+    d.className='nav-item';d.dataset.pg=n.pg;
+    d.innerHTML=`<i class="ti ${n.ic}" aria-hidden="true"></i>${n.lbl}`;
+    d.onclick=()=>loadPage(n.pg);
+    c.appendChild(d);
+  });
+}
+
+const titles={dashboard:'Dashboard general',expedientes:'Expedientes',bot:'Motor de validación',usuarios:'Usuarios y roles',auditoria:'Log de auditoría',reportes:'Reportes y KPIs',config:'Configuración',nuevo_exp:'Nuevo expediente',cit_home:'Mis solicitudes',nueva_sol:'Nueva solicitud',folio:'Seguimiento por folio',mis_notifs:'Notificaciones',reglas:'Reglas de validación'};
+
+function loadPage(pg){
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.pg===pg));
+  document.getElementById('page-title').textContent=titles[pg]||pg;
+  document.getElementById('page-bread').textContent='Nexus·Gov / '+(titles[pg]||pg);
+  document.getElementById('content').innerHTML=getPage(pg);
+}
+
+function showNotifs(){document.getElementById('notif-modal').classList.add('open')}
+function closeModal(id){document.getElementById(id).classList.remove('open')}
+function openExpModal(){document.getElementById('exp-modal').classList.add('open')}
+
+function getPage(p){
+  if(p==='dashboard')return pgDash();
+  if(p==='expedientes')return pgExp();
+  if(p==='bot')return pgBot();
+  if(p==='usuarios')return pgUsers();
+  if(p==='auditoria')return pgAudit();
+  if(p==='reportes')return pgReports();
+  if(p==='config')return pgConfig();
+  if(p==='cit_home')return pgCitHome();
+  if(p==='nueva_sol')return pgNewSol();
+  if(p==='folio')return pgFolio();
+  if(p==='mis_notifs')return pgMisNotifs();
+  if(p==='nuevo_exp')return pgNewExp();
+  if(p==='reglas')return pgReglas();
+  return '<div class="card"><p style="color:var(--tx2)">Módulo en construcción.</p></div>';
+}
+
+function pgDash(){
+  const isVal=curRole==='validador';
+  return`<div class="stats">
+    <div class="stat"><div class="stat-lbl"><i class="ti ti-files" aria-hidden="true"></i>Total expedientes</div><div class="stat-val">1,284</div><div class="stat-sub up"><i class="ti ti-trending-up"></i>+47 esta semana</div></div>
+    <div class="stat"><div class="stat-lbl"><i class="ti ti-robot" aria-hidden="true"></i>Validados auto</div><div class="stat-val">847</div><div class="stat-sub up">66% del total</div></div>
+    <div class="stat"><div class="stat-lbl"><i class="ti ti-eye" aria-hidden="true"></i>En revisión</div><div class="stat-val">23</div><div class="stat-sub down"><i class="ti ti-alert-circle"></i>3 con urgencia</div></div>
+    <div class="stat"><div class="stat-lbl"><i class="ti ti-clock" aria-hidden="true"></i>Tiempo promedio</div><div class="stat-val">1.8d</div><div class="stat-sub up">Meta ≤2 días</div></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><div class="card-hd"><i class="ti ti-chart-bar" aria-hidden="true"></i>Expedientes mayo 2025</div>
+    <div class="bar-ch">
+      ${[['Adultos',85,true],['Becas',72,false],['Discap.',60,false],['Despensa',90,true],['Vivienda',45,false],['Empleo',38,false]].map(([l,h,a])=>`<div class="bar-col"><div class="bar${a?' ac':''}" style="height:${h}%"></div><div class="bar-lbl">${l}</div></div>`).join('')}
+    </div></div>
+    <div class="card"><div class="card-hd"><i class="ti ti-activity" aria-hidden="true"></i>Estado del sistema</div>
+    ${[['Motor de validación','Operativo','b-ok'],['Integración RENAPO','Conectado','b-ok'],['Integración SAT','Conectado','b-ok'],['Padrón beneficiarios','Sincronizado','b-ok'],['Almacenamiento','87% disponible','b-warn'],['Backup','Hoy 08:00','b-ok']].map(([n,v,b])=>`<div class="status-row"><span>${n}</span><span class="badge ${b}">${v}</span></div>`).join('')}
+    </div>
+  </div>
+  ${isVal?`<div class="card"><div class="card-hd"><i class="ti ti-clipboard-list" aria-hidden="true"></i>Expedientes en mi cola</div>
+  <div style="overflow-x:auto"><table><tr><th>Folio</th><th>Ciudadano</th><th>Programa</th><th>Alerta</th><th>Recibido</th><th></th></tr>
+  <tr><td class="fc">NXG-2025-00847</td><td style="font-weight:500">Rosa M. López T.</td><td>Adultos Mayores</td><td><span class="badge b-warn"><i class="ti ti-alert-circle"></i> Comprobante vencido</span></td><td style="color:var(--tx3)">Hace 2h</td><td><button class="btn sm primary" onclick="openExpModal()">Revisar</button></td></tr>
+  <tr><td class="fc">NXG-2025-00843</td><td style="font-weight:500">Pedro Suárez H.</td><td>Becas Educativas</td><td><span class="badge b-warn"><i class="ti ti-alert-circle"></i> RFC sin coincidencia</span></td><td style="color:var(--tx3)">Hace 3h</td><td><button class="btn sm primary" onclick="openExpModal()">Revisar</button></td></tr>
+  </table></div></div>`:''}
+  <div class="card"><div class="card-hd"><i class="ti ti-activity" aria-hidden="true"></i>Actividad reciente</div>
+  ${[['10:47','NXG-2025-00851 enviado por ciudadano','Sistema'],['10:32','Expediente 00847 observado – comprobante vencido','Motor Nexus·Gov'],['10:15','00841 aprobado y notificación enviada','Motor Nexus·Gov'],['09:58','Usuario Operador 4 registrado','Admin TI'],['09:30','Backup diario completado','Sistema']].map(([t,m,u])=>`<div class="log-item"><div class="log-dot"></div><div class="log-time">${t}</div><div><div class="log-msg">${m}</div><div class="log-u">${u}</div></div></div>`).join('')}
+  </div>`;
+}
+
+function pgExp(){
+  const rows=[['NXG-2025-00851','Ana González R.','Becas Educativas','b-info','En proceso','Hace 10 min'],['NXG-2025-00847','Rosa M. López T.','Adultos Mayores','b-warn','Observado','Hace 2h'],['NXG-2025-00843','Pedro Suárez H.','Becas Educativas','b-warn','Observado','Hace 3h'],['NXG-2025-00841','Carlos Mendez V.','Apoyo Vivienda','b-ok','Aprobado','Hace 4h'],['NXG-2025-00838','María Hernández S.','Adultos Mayores','b-ok','Aprobado','Ayer'],['NXG-2025-00832','Jorge Ramírez L.','Discapacidad','b-err','Rechazado','Ayer'],['NXG-2025-00820','Laura Soto P.','Despensa Básica','b-ok','Aprobado','Hace 2 días'],['NXG-2025-00815','Arturo Pérez M.','Empleo Municipal','b-info','En proceso','Hace 2 días']];
+  return`<div class="card">
+  <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap">
+    <input class="form-c" style="flex:1;min-width:180px" placeholder="Buscar folio, nombre, CURP...">
+    <select class="form-c" style="width:auto">
+      <option>Todos los programas</option><option>Adultos Mayores</option><option>Becas Educativas</option><option>Discapacidad</option>
+    </select>
+    <select class="form-c" style="width:auto">
+      <option>Todos los estados</option><option>Aprobado</option><option>Observado</option><option>Rechazado</option>
+    </select>
+    ${curRole==='operador'?`<button class="btn primary" onclick="loadPage('nuevo_exp')"><i class="ti ti-plus" aria-hidden="true"></i> Nuevo</button>`:''}
+  </div>
+  <div style="overflow-x:auto"><table>
+    <tr><th>Folio</th><th>Solicitante</th><th>Programa</th><th>Estado</th><th>Actualizado</th><th></th></tr>
+    ${rows.map(([f,n,p,b,s,t])=>`<tr><td class="fc">${f}</td><td style="font-weight:500">${n}</td><td>${p}</td><td><span class="badge ${b}">${s}</span></td><td style="color:var(--tx3);font-size:12px">${t}</td><td><button class="btn sm" onclick="openExpModal()"><i class="ti ti-eye" aria-hidden="true"></i> Ver</button></td></tr>`).join('')}
+  </table></div>
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px;font-size:12px;color:var(--tx3)">
+    <span>8 de 1,284 expedientes</span>
+    <div style="display:flex;gap:4px">
+      <button class="btn sm">← Ant.</button>
+      <button class="btn sm primary">1</button>
+      <button class="btn sm">2</button><button class="btn sm">3</button>
+      <button class="btn sm">Sig. →</button>
+    </div>
+  </div></div>`;
+}
+
+function pgBot(){
+  return`<div class="grid2">
+  <div class="card"><div class="card-hd"><i class="ti ti-robot" aria-hidden="true"></i>Estado del motor</div>
+  <div style="text-align:center;padding:20px 0">
+    <i class="ti ti-circle-check" style="font-size:44px;color:var(--ok)" aria-hidden="true"></i>
+    <div style="font-size:16px;font-weight:500;color:var(--tx);margin-top:8px">Operativo</div>
+    <div style="font-size:12px;color:var(--tx3);margin-top:4px">2 expedientes en cola</div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+    <div class="stat" style="padding:12px"><div class="stat-lbl">Hoy procesados</div><div class="stat-val" style="font-size:20px">247</div></div>
+    <div class="stat" style="padding:12px"><div class="stat-lbl">Tiempo promedio</div><div class="stat-val" style="font-size:20px">23s</div></div>
+    <div class="stat" style="padding:12px"><div class="stat-lbl">Aprobados auto</div><div class="stat-val" style="font-size:20px">189</div></div>
+    <div class="stat" style="padding:12px"><div class="stat-lbl">A revisión manual</div><div class="stat-val" style="font-size:20px">58</div></div>
+  </div></div>
+  <div class="card"><div class="card-hd"><i class="ti ti-adjustments" aria-hidden="true"></i>Reglas activas</div>
+  ${[['Verificación CURP – RENAPO','Todos'],['Vigencia INE / Pasaporte','Todos'],['Comprobante ≤ 3 meses','Todos'],['Verificación RFC – SAT','Seleccionados'],['Cruce Padrón beneficiarios','Todos'],['Edad mínima por programa','Adultos Mayores'],['Legibilidad OCR','Todos']].map(([n,p])=>`<div class="status-row"><span>${n}</span><div style="display:flex;gap:6px;align-items:center"><span style="font-size:10px;color:var(--tx3)">${p}</span><span class="badge b-ok">Activa</span></div></div>`).join('')}
+  </div></div>
+  <div class="card"><div class="card-hd"><i class="ti ti-list-check" aria-hidden="true"></i>Cola en tiempo real</div>
+  <div style="overflow-x:auto"><table>
+    <tr><th>Folio</th><th>Ciudadano</th><th>Programa</th><th>Inicio</th><th>Estado</th><th>Detalle</th></tr>
+    ${[['NXG-2025-00851','Ana González R.','Becas','10:46:55','run','Verificando SAT…'],['NXG-2025-00850','Miguel Torres A.','Adultos Mayores','10:45:12','ok','Completado'],['NXG-2025-00849','Elena Vázquez M.','Discapacidad','10:43:08','ok','Completado'],['NXG-2025-00848','Roberto Cruz H.','Despensa','10:40:33','warn','Revisión manual']].map(([f,n,p,t,s,d])=>`<tr><td class="fc">${f}</td><td>${n}</td><td>${p}</td><td class="fc" style="font-size:11px">${t}</td><td><span class="badge ${s==='ok'?'b-ok':s==='warn'?'b-warn':'b-info'}">${s==='ok'?'OK':s==='warn'?'Obs.':'Proc.'}</span></td><td style="font-size:12px;color:var(--tx3)">${d}</td></tr>`).join('')}
+  </table></div></div>`;
+}
+
+function pgUsers(){
+  return`<div class="card"><div style="display:flex;justify-content:space-between;margin-bottom:14px">
+  <input class="form-c" style="width:260px" placeholder="Buscar usuario...">
+  <button class="btn primary"><i class="ti ti-user-plus" aria-hidden="true"></i> Agregar usuario</button></div>
+  <div style="overflow-x:auto"><table>
+    <tr><th>Usuario</th><th>Correo</th><th>Rol</th><th>Último acceso</th><th>Estado</th><th></th></tr>
+    ${[['Carlos Mendoza T.','c.mendoza@tehuacan.gob.mx','Super Admin','Hoy 09:15','Activo'],['Lic. Miriam Ortega','m.ortega@tehuacan.gob.mx','Validador','Hoy 10:32','Activo'],['Claudia Ríos S.','c.rios@tehuacan.gob.mx','Validador','Ayer','Activo'],['Operador V.3','op3@tehuacan.gob.mx','Operador','Hoy 08:00','Activo'],['Coord. Desarrollo','coord@tehuacan.gob.mx','Admin Programa','Hace 2 días','Activo'],['Juan Pablo Soto','jp.soto@tehuacan.gob.mx','Operador','Hace 5 días','Inactivo']].map(([n,e,r,u,s])=>`<tr><td style="font-weight:500">${n}</td><td style="font-size:12px;color:var(--tx3)">${e}</td><td><span class="pill">${r}</span></td><td style="font-size:12px;color:var(--tx3)">${u}</td><td><span class="badge ${s==='Activo'?'b-ok':'b-gray'}">${s}</span></td><td><div style="display:flex;gap:4px"><button class="btn sm"><i class="ti ti-edit" aria-hidden="true"></i></button><button class="btn sm danger"><i class="ti ti-trash" aria-hidden="true"></i></button></div></td></tr>`).join('')}
+  </table></div></div>`;
+}
+
+function pgAudit(){
+  return`<div class="card"><div style="display:flex;gap:8px;margin-bottom:14px">
+  <input class="form-c" style="flex:1" placeholder="Filtrar por usuario, folio o acción...">
+  <input class="form-c" type="date" style="width:auto" value="2025-05-14">
+  <button class="btn"><i class="ti ti-download" aria-hidden="true"></i> Exportar</button></div>
+  <div style="overflow-x:auto"><table>
+    <tr><th>Fecha / Hora</th><th>Usuario</th><th>Rol</th><th>Acción</th><th>Expediente</th><th>IP</th></tr>
+    ${[['2025-05-14 10:47:03','Sistema','Bot','Expediente enviado a validación','NXG-2025-00851','192.168.1.1'],['2025-05-14 10:46:12','García Flores, Juan','Ciudadano','Carga de documento: comprobante','NXG-2025-00851','187.203.45.12'],['2025-05-14 10:32:18','Motor Nexus·Gov','Sistema','Dictamen: Observado – comprobante vencido','NXG-2025-00847','192.168.1.1'],['2025-05-14 10:15:44','Motor Nexus·Gov','Sistema','Dictamen: Aprobado automático','NXG-2025-00841','192.168.1.1'],['2025-05-14 09:58:22','Mendoza T.','SuperAdmin','Usuario registrado: Operador 4','—','192.168.1.10'],['2025-05-14 09:30:00','Sistema','Backup','Backup automático completado · 1,284 exp.','—','192.168.1.1']].map(([t,u,r,a,e,ip])=>`<tr><td class="fc" style="font-size:11px">${t}</td><td style="font-weight:500">${u}</td><td><span class="pill" style="font-size:10px">${r}</span></td><td style="font-size:12px">${a}</td><td class="fc" style="font-size:11px">${e}</td><td style="font-size:11px;color:var(--tx3)">${ip}</td></tr>`).join('')}
+  </table></div>
+  <div style="margin-top:10px;padding:9px 13px;background:var(--ok2);border-radius:8px;font-size:11px;color:var(--ok3);display:flex;align-items:center;gap:6px">
+    <i class="ti ti-lock" aria-hidden="true"></i>Log inmutable · Retención 5 años · Ley de Archivos Puebla
+  </div></div>`;
+}
+
+function pgReports(){
+  return`<div class="stats">
+    <div class="stat"><div class="stat-lbl"><i class="ti ti-robot" aria-hidden="true"></i>Tasa de automatización</div><div class="stat-val">66%</div><div class="stat-sub up">Meta ≥70%</div></div>
+    <div class="stat"><div class="stat-lbl"><i class="ti ti-star" aria-hidden="true"></i>NPS ciudadano</div><div class="stat-val">71</div><div class="stat-sub up">Meta ≥75</div></div>
+    <div class="stat"><div class="stat-lbl"><i class="ti ti-device-mobile" aria-hidden="true"></i>Trámites en línea</div><div class="stat-val">58%</div><div class="stat-sub up">Meta ≥60%</div></div>
+    <div class="stat"><div class="stat-lbl"><i class="ti ti-alert-circle" aria-hidden="true"></i>Errores de validación</div><div class="stat-val">4.2%</div><div class="stat-sub down">Meta ≤3%</div></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><div class="card-hd"><i class="ti ti-chart-pie" aria-hidden="true"></i>Por programa social</div>
+    ${[['Adultos Mayores',38],['Becas Educativas',22],['Discapacidad',17],['Despensa Básica',14],['Otros',9]].map(([n,w])=>`<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><div style="flex:1;font-size:12px;color:var(--tx)">${n}</div><div style="width:100px;height:7px;background:var(--bg3);border-radius:4px;overflow:hidden"><div style="width:${w*2.5}px;height:100%;background:var(--ac);border-radius:4px"></div></div><div style="font-size:12px;font-weight:500;min-width:28px;text-align:right;color:var(--tx)">${w}%</div></div>`).join('')}
+    </div>
+    <div class="card"><div class="card-hd"><i class="ti ti-clock" aria-hidden="true"></i>Tiempo de resolución (días)</div>
+    <div class="bar-ch">
+      ${[['Ene','8.2'],['Feb','6.5'],['Mar','4.1'],['Abr','2.8'],['May','1.8']].map(([m,v],i)=>`<div class="bar-col"><div class="bar${i===4?' ac':''}" style="height:${parseFloat(v)*11}%"></div><div class="bar-lbl">${m}<br><strong>${v}d</strong></div></div>`).join('')}
+    </div>
+    <div style="font-size:11px;color:var(--tx3);text-align:center;margin-top:4px">Reducción del 78% desde implementación</div>
+    </div>
+  </div>
+  <div class="card"><div class="card-hd"><i class="ti ti-map-pin" aria-hidden="true"></i>Top zonas del municipio</div>
+  <div style="overflow-x:auto"><table>
+    <tr><th>Zona</th><th>Solicitudes</th><th>Aprobadas</th><th>Rechazadas</th><th>En proceso</th></tr>
+    ${[['Centro Histórico',312,245,28,39],['Col. Guadalupe',287,198,41,48],['San Diego Chalma',198,142,33,23],['Ejido Tehuacán',176,119,27,30],['Lomas del Sur',134,98,18,18]].map(([z,t,a,r,p])=>`<tr><td style="font-weight:500">${z}</td><td>${t}</td><td><span class="badge b-ok">${a}</span></td><td><span class="badge b-err">${r}</span></td><td><span class="badge b-info">${p}</span></td></tr>`).join('')}
+  </table></div>
+  <div style="display:flex;gap:8px;margin-top:14px;justify-content:flex-end">
+    <button class="btn sm"><i class="ti ti-file-type-pdf" aria-hidden="true"></i> PDF</button>
+    <button class="btn sm"><i class="ti ti-file-spreadsheet" aria-hidden="true"></i> Excel</button>
+  </div></div>`;
+}
+
+function pgConfig(){
+  return`<div class="grid2">
+  <div class="card"><div class="card-hd"><i class="ti ti-building" aria-hidden="true"></i>Datos del municipio</div>
+  <div class="form-g"><label class="form-l">Nombre del municipio</label><input class="form-c" value="Tehuacán, Puebla"></div>
+  <div class="form-g"><label class="form-l">Área responsable</label><input class="form-c" value="Dirección de Desarrollo Social"></div>
+  <div class="form-g"><label class="form-l">Correo institucional</label><input class="form-c" value="nexusgov@tehuacan.gob.mx"></div>
+  <button class="btn primary"><i class="ti ti-device-floppy" aria-hidden="true"></i> Guardar</button></div>
+  <div class="card"><div class="card-hd"><i class="ti ti-plug" aria-hidden="true"></i>Integraciones</div>
+  ${[['RENAPO (CURP)','Conectado','b-ok'],['SAT (RFC)','Conectado','b-ok'],['Padrón Municipal','Sincronizado','b-ok'],['Twilio SMS','Activo','b-ok'],['SendGrid Email','Activo','b-ok'],['MinIO Storage','87% OK','b-warn']].map(([n,s,b])=>`<div class="status-row"><span>${n}</span><span class="badge ${b}">${s}</span></div>`).join('')}
+  </div>
+  <div class="card"><div class="card-hd"><i class="ti ti-shield" aria-hidden="true"></i>Seguridad</div>
+  <div class="form-g"><label class="form-l">Expiración de sesión</label><select class="form-c"><option>30 minutos</option><option>60 minutos</option></select></div>
+  <div class="form-g"><label class="form-l">MFA obligatorio</label><select class="form-c"><option>Habilitado</option><option>Deshabilitado</option></select></div>
+  <div class="form-g"><label class="form-l">Intentos antes de bloqueo</label><input class="form-c" value="5" type="number"></div>
+  <button class="btn primary"><i class="ti ti-device-floppy" aria-hidden="true"></i> Guardar</button></div>
+  <div class="card"><div class="card-hd"><i class="ti ti-database" aria-hidden="true"></i>Respaldos</div>
+  ${[['Último backup','14 mayo 2025 · 08:00'],['Tamaño','2.4 GB'],['Expedientes','1,284'],['Documentos','9,847 archivos'],['Espacio usado','13.2 GB / 100 GB']].map(([k,v])=>`<div class="status-row"><span style="color:var(--tx3)">${k}</span><span style="font-weight:500">${v}</span></div>`).join('')}
+  <button class="btn sm" style="margin-top:12px"><i class="ti ti-refresh" aria-hidden="true"></i> Forzar backup</button></div></div>`;
+}
+
+function pgCitHome(){
+  return`<div class="card"><div class="card-hd"><i class="ti ti-files" aria-hidden="true"></i>Mis solicitudes</div>
+  ${[['NXG-2025-00851','Becas Educativas 2025','b-info','En proceso',65],['NXG-2025-00720','Despensa Básica Ene-2025','b-ok','Aprobado',100],['NXG-2025-00601','Despensa Básica Oct-2024','b-ok','Aprobado',100]].map(([f,p,b,s,pct])=>`
+  <div style="border:1px solid var(--bd);border-radius:10px;padding:14px;margin-bottom:10px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px">
+      <div><div style="font-weight:500;color:var(--tx)">${p}</div><div class="fc" style="color:var(--tx3);font-size:11px">${f}</div></div>
+      <span class="badge ${b}">${s}</span>
+    </div>
+    <div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div>
+    <div style="font-size:11px;color:var(--tx3);margin-top:5px">${pct}% completado</div>
+  </div>`).join('')}
+  <button class="btn primary" onclick="loadPage('nueva_sol')"><i class="ti ti-plus" aria-hidden="true"></i> Nueva solicitud</button></div>`;
+}
+
+function pgNewSol(){
+  return`<div class="card">
+  <div class="steps">
+    <div class="step done"><div class="step-d"><i class="ti ti-check" style="font-size:11px" aria-hidden="true"></i></div><div class="step-lbl">Programa</div></div>
+    <div class="step act"><div class="step-d">2</div><div class="step-lbl">Documentos</div></div>
+    <div class="step"><div class="step-d">3</div><div class="step-lbl">Confirmación</div></div>
+    <div class="step"><div class="step-d">4</div><div class="step-lbl">Validación</div></div>
+  </div>
+  <div class="notif info" style="margin-bottom:16px">
+    <i class="ti ti-info-circle" style="color:var(--ac);font-size:16px;flex-shrink:0" aria-hidden="true"></i>
+    <span style="font-size:12px;color:var(--tx)">Programa: <strong>Becas Educativas 2025</strong> · Carga los documentos requeridos.</span>
+  </div>
+  <div class="doc-item ok"><div style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--tx)"><i class="ti ti-file-check" style="color:var(--ok)" aria-hidden="true"></i>INE / Credencial de elector</div><span class="badge b-ok"><i class="ti ti-check"></i>Validado</span></div>
+  <div class="doc-item ok"><div style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--tx)"><i class="ti ti-file-check" style="color:var(--ok)" aria-hidden="true"></i>CURP</div><span class="badge b-ok"><i class="ti ti-check"></i>RENAPO</span></div>
+  <div class="doc-item pending"><div style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--tx)"><i class="ti ti-file-upload" aria-hidden="true"></i>Comprobante de domicilio</div><button class="btn sm primary"><i class="ti ti-upload" aria-hidden="true"></i> Subir</button></div>
+  <div class="doc-item pending"><div style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--tx)"><i class="ti ti-file-upload" aria-hidden="true"></i>Constancia de estudios</div><button class="btn sm primary"><i class="ti ti-upload" aria-hidden="true"></i> Subir</button></div>
+  <div class="doc-item pending"><div style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--tx)"><i class="ti ti-file-upload" aria-hidden="true"></i>Acta de nacimiento</div><button class="btn sm primary"><i class="ti ti-upload" aria-hidden="true"></i> Subir</button></div>
+  <div style="display:flex;justify-content:space-between;margin-top:18px">
+    <button class="btn">← Anterior</button>
+    <button class="btn primary">Enviar expediente →</button>
+  </div></div>`;
+}
+
+function pgFolio(){
+  return`<div class="card"><div class="card-hd"><i class="ti ti-search" aria-hidden="true"></i>Seguimiento por folio</div>
+  <div style="display:flex;gap:8px;margin-bottom:22px">
+    <input class="form-c" style="flex:1" value="NXG-2025-00847" placeholder="Ingresa tu folio">
+    <button class="btn primary"><i class="ti ti-search" aria-hidden="true"></i> Consultar</button>
+  </div>
+  <div style="border:1px solid var(--bd);border-radius:10px;padding:16px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px">
+      <div><div style="font-size:14px;font-weight:500;color:var(--tx)">Apoyo Adultos Mayores 2025</div><div style="font-size:12px;color:var(--tx3)">Rosa María López Torres</div></div>
+      <span class="badge b-warn"><i class="ti ti-alert-circle"></i> Observado</span>
+    </div>
+    <div class="tracker">
+      <div class="tracker-fill" style="width:60%"></div>
+      ${[['Registro','done'],['Documentos','done'],['Validación','done'],['Revisión','act'],['Resolución','']].map(([l,s])=>`<div class="tn"><div class="td ${s}"><i class="ti ti-${s==='done'?'check':s==='act'?'dots':'circle'}" style="font-size:10px" aria-hidden="true"></i></div><div class="tl">${l}</div></div>`).join('')}
+    </div>
+    <div class="notif warn" style="margin-top:14px">
+      <i class="ti ti-alert-triangle" style="color:var(--warn);font-size:16px;flex-shrink:0" aria-hidden="true"></i>
+      <div>
+        <div style="font-size:13px;font-weight:500;color:var(--tx)">Acción requerida</div>
+        <div style="font-size:12px;margin-top:2px;color:var(--tx)">Tu comprobante de domicilio tiene más de 3 meses. Sube uno reciente para continuar.</div>
+        <button class="btn sm primary" style="margin-top:8px"><i class="ti ti-upload" aria-hidden="true"></i> Actualizar documento</button>
+      </div>
+    </div>
+  </div></div>`;
+}
+
+function pgMisNotifs(){
+  return`<div class="card"><div class="card-hd"><i class="ti ti-bell" aria-hidden="true"></i>Mis notificaciones</div>
+  <div class="notif warn"><i class="ti ti-alert-triangle" style="color:var(--warn);font-size:18px;flex-shrink:0" aria-hidden="true"></i><div><div style="font-size:13px;font-weight:500;color:var(--tx)">Expediente NXG-2025-00847 · Acción requerida</div><div style="font-size:12px;margin-top:2px;color:var(--tx)">Actualiza tu comprobante de domicilio (máximo 3 meses de antigüedad).</div><div style="font-size:11px;color:var(--tx3);margin-top:4px">14 mayo 2025 · 10:32</div></div></div>
+  <div class="notif ok"><i class="ti ti-check-circle" style="color:var(--ok);font-size:18px;flex-shrink:0" aria-hidden="true"></i><div><div style="font-size:13px;font-weight:500;color:var(--tx)">Expediente NXG-2025-00720 aprobado</div><div style="font-size:12px;margin-top:2px;color:var(--tx)">Tu solicitud de Despensa Básica fue aprobada. Recibirás instrucciones por correo.</div><div style="font-size:11px;color:var(--tx3);margin-top:4px">12 enero 2025 · 15:20</div></div></div>
+  <div class="notif info"><i class="ti ti-info-circle" style="color:var(--ac);font-size:18px;flex-shrink:0" aria-hidden="true"></i><div><div style="font-size:13px;font-weight:500;color:var(--tx)">Expediente NXG-2025-00851 recibido</div><div style="font-size:12px;margin-top:2px;color:var(--tx)">Tu solicitud fue recibida. El motor validará tus documentos en los próximos minutos.</div><div style="font-size:11px;color:var(--tx3);margin-top:4px">14 mayo 2025 · 10:47</div></div></div></div>`;
+}
+
+function pgNewExp(){
+  return`<div class="card"><div class="card-hd"><i class="ti ti-user-plus" aria-hidden="true"></i>Registro presencial en ventanilla</div>
+  <div class="form-g2">
+    <div class="form-g"><label class="form-l">CURP del ciudadano *</label><input class="form-c" placeholder="XXXX000000XXXXXXXX" style="text-transform:uppercase"></div>
+    <div class="form-g"><label class="form-l">Nombre completo *</label><input class="form-c" placeholder="Apellidos, Nombre(s)"></div>
+    <div class="form-g"><label class="form-l">Fecha de nacimiento *</label><input class="form-c" type="date"></div>
+    <div class="form-g"><label class="form-l">Teléfono *</label><input class="form-c" placeholder="222 000 0000"></div>
+    <div class="form-g"><label class="form-l">Correo electrónico</label><input class="form-c" placeholder="correo@ejemplo.com"></div>
+    <div class="form-g"><label class="form-l">Colonia / Comunidad *</label><input class="form-c" placeholder="Nombre de la colonia"></div>
+  </div>
+  <div class="form-g"><label class="form-l">Programa social *</label>
+    <select class="form-c"><option>-- Seleccionar --</option><option>Apoyo Adultos Mayores 2025</option><option>Becas Educativas 2025</option><option>Apoyo por Discapacidad</option><option>Despensa Básica</option></select>
+  </div>
+  <div class="notif info" style="margin-bottom:14px"><i class="ti ti-info-circle" style="color:var(--ac);font-size:15px;flex-shrink:0" aria-hidden="true"></i><span style="font-size:12px;color:var(--tx)">El CURP se validará automáticamente con RENAPO al guardar.</span></div>
+  <div style="display:flex;gap:8px;justify-content:flex-end">
+    <button class="btn">Cancelar</button>
+    <button class="btn primary"><i class="ti ti-device-floppy" aria-hidden="true"></i> Crear expediente</button>
+  </div></div>`;
+}
+
+function pgReglas(){
+  return`<div class="card"><div class="card-hd"><i class="ti ti-adjustments" aria-hidden="true"></i>Reglas de validación por programa</div>
+  <div style="display:flex;gap:8px;margin-bottom:14px">
+    <select class="form-c" style="width:auto"><option>Apoyo Adultos Mayores 2025</option><option>Becas Educativas</option><option>Discapacidad</option></select>
+    <button class="btn primary"><i class="ti ti-plus" aria-hidden="true"></i> Nueva regla</button>
+  </div>
+  <div style="overflow-x:auto"><table>
+    <tr><th>Regla</th><th>Documento</th><th>Condición</th><th>Fuente</th><th>Bloqueante</th><th></th></tr>
+    ${[['Edad mínima','Acta de nacimiento','Edad ≥ 60 años','CURP','Sí'],['Vigencia INE','Credencial INE','Vence en fecha futura','OCR + INE','Sí'],['Domicilio reciente','Comprobante','Fecha ≤ 3 meses','OCR','Sí'],['Sin duplicidad','Todos','No en padrón vigente','Padrón','Sí'],['Legibilidad','Todos los docs','Nitidez ≥ 75%','OCR','No']].map(([r,d,c,f,b])=>`<tr><td style="font-weight:500">${r}</td><td style="font-size:12px">${d}</td><td style="font-size:12px">${c}</td><td><span class="pill" style="font-size:10px">${f}</span></td><td><span class="badge ${b==='Sí'?'b-err':'b-warn'}">${b}</span></td><td><div style="display:flex;gap:4px"><button class="btn sm"><i class="ti ti-edit" aria-hidden="true"></i></button><button class="btn sm danger"><i class="ti ti-trash" aria-hidden="true"></i></button></div></td></tr>`).join('')}
+  </table></div></div>`;
+}
+
+document.addEventListener('click',e=>{
+  if(e.target===document.getElementById('exp-modal'))closeModal('exp-modal');
+  if(e.target===document.getElementById('notif-modal'))closeModal('notif-modal');
+});
+</script>
